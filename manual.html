@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User manual – Personal HMI</title>
+  <meta name="description" content="How to connect Personal HMI to your PLCs, build operator screens, and use trends, alarms and background monitoring.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap wide bar">
+    <a class="brand" href="./"><span class="logo">HMI</span>Personal HMI</a>
+    <nav><a href="./">Home</a><a href="manual.html">Manual</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<main class="wrap wide">
+  <h1>User manual</h1>
+  <p class="lead">Everything you need to connect Personal HMI to your PLCs and build your own
+  operator screens. This manual covers version 2.0.</p>
+
+  <div class="manual">
+    <nav class="toc" aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <ol>
+        <li><a href="#start">1. Getting started</a></li>
+        <li><a href="#connections">2. Connecting to a PLC</a></li>
+        <li><a href="#addresses">3. PLC addresses</a></li>
+        <li><a href="#editing">4. Building screens</a></li>
+        <li><a href="#items">5. Items</a></li>
+        <li><a href="#running">6. Running your screens</a></li>
+        <li><a href="#trends">7. Trends</a></li>
+        <li><a href="#alarms">8. Alarms</a></li>
+        <li><a href="#background">9. Background monitoring</a></li>
+        <li><a href="#export">10. Export and import</a></li>
+        <li><a href="#settings">11. Settings</a></li>
+        <li><a href="#pro">12. Free and Pro</a></li>
+        <li><a href="#troubleshooting">13. Troubleshooting</a></li>
+        <li><a href="#safety">14. Safety and support</a></li>
+      </ol>
+    </nav>
+
+    <div>
+      <section id="start">
+        <h2>1. Getting started</h2>
+        <p>Personal HMI turns an Android phone or tablet (Android 8.0 or later) into an operator
+        panel. You build screens from buttons, indicators, values, gauges, trends and pictures,
+        link each one to an address in your PLC, and then use them to watch and control your
+        equipment.</p>
+        <p>The basic steps are:</p>
+        <ol class="steps">
+          <li><strong>Add a connection</strong> to your PLC: its type and IP address (<a href="#connections">section 2</a>).</li>
+          <li><strong>Build a screen</strong>: tap <span class="ui">Edit layout</span>, add items and drag them into place (<a href="#editing">section 4</a>).</li>
+          <li><strong>Link each item</strong> to a PLC address (<a href="#addresses">section 3</a>).</li>
+          <li><strong>Connect</strong>: tap <span class="ui">Connect</span> and your screen comes alive (<a href="#running">section 6</a>).</li>
+        </ol>
+        <p>Your phone must be able to reach the PLC over the network, usually by being on the
+        same Wi-Fi network as the PLC, or through a VPN.</p>
+        <div class="note"><strong>Upgrading from version 1?</strong> The first time version 2
+        opens, it imports your old screens and PLC settings automatically. Check the positions
+        and addresses once, as the new layout system works differently.</div>
+        <div class="shot">
+          <figure><img src="images/overview.jpg" alt="A pump station overview screen with tank levels, pumps and alarms" loading="lazy" width="540" height="960"><figcaption>A finished screen, connected and running.</figcaption></figure>
+          <figure><img src="images/process-picture.jpg" alt="Live values placed over a process diagram picture" loading="lazy" width="540" height="960"><figcaption>Values placed over a process picture.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="connections">
+        <h2>2. Connecting to a PLC</h2>
+        <p>Open the menu (<span class="ui">⋮</span>) and choose <span class="ui">Connections</span>.
+        Tap <span class="ui">Add PLC</span>, or tap an existing connection to change it.</p>
+        <ol class="steps">
+          <li>Give it a <strong>name</strong>, for example "Pump station".</li>
+          <li>Choose the <strong>PLC type</strong>. The port fills in automatically.</li>
+          <li>Enter the PLC's <strong>IP address</strong> or host name.</li>
+          <li>Fill in the settings for that PLC type (see the table below).</li>
+          <li>Tap <span class="ui">Test connection</span>, then <span class="ui">Save</span>.</li>
+        </ol>
+        <div class="table-scroll">
+        <table>
+          <tr><th>PLC type</th><th>Default port</th><th>Settings and tips</th></tr>
+          <tr><td>Siemens S7-300 / 400</td><td>102</td><td>Rack and slot: normally rack 0, slot 2. For an S7-400, use the slot the CPU sits in.</td></tr>
+          <tr><td>Siemens S7-1200 / 1500</td><td>102</td><td>Rack 0, slot 1 (or 0). In TIA Portal, allow <strong>PUT/GET access</strong> in the CPU's protection settings, and turn off <strong>Optimized block access</strong> on every DB you want to read or write.</td></tr>
+          <tr><td>Modbus TCP</td><td>502</td><td>Unit ID is usually 1, or 255 for some gateways. Addresses are zero-based.</td></tr>
+          <tr><td>Allen-Bradley ControlLogix / CompactLogix</td><td>44818</td><td>CPU slot: the backplane slot of the controller (0 for CompactLogix). Enter the IP address of the controller or its Ethernet module.</td></tr>
+          <tr><td>Allen-Bradley Micro800</td><td>44818</td><td>Only global variables can be read.</td></tr>
+          <tr><td>Mitsubishi MELSEC (MC protocol 3E)</td><td>5007</td><td>In GX Works, open a TCP port for MC protocol in <strong>binary</strong> code, tick <strong>Enable online change</strong> to allow writes, and enter that port.</td></tr>
+          <tr><td>Omron CS / CJ / CP / NJ (FINS/TCP)</td><td>9600</td><td>FINS/TCP must be enabled on the Ethernet port. Node numbers are negotiated automatically.</td></tr>
+          <tr><td>OPC UA server</td><td>4840</td><td>Enter a host name or a full <code>opc.tcp://</code> URL. Connects without encryption (security policy None), anonymously or with a user name and password. The server must offer a None endpoint.</td></tr>
+        </table>
+        </div>
+        <p>You can mix different PLC types in one project. To delete a connection, open it and
+        tap the bin icon. If items or alarms still use it, the app tells you how many, so you can
+        move them to another connection first.</p>
+        <div class="shot">
+          <figure><img src="images/plc-types.jpg" alt="The PLC type list in the connection editor" loading="lazy" width="540" height="960"><figcaption>Choosing the PLC type.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="addresses">
+        <h2>3. PLC addresses</h2>
+        <p>Every item (and every alarm) has a <strong>PLC address</strong> section. Choose the
+        connection, the memory area, the address and the data type. A summary of the address,
+        such as <code>DB1.DBW10 (INT)</code>, is shown underneath so you can check it.</p>
+        <h3>Data types</h3>
+        <p>Bool (a single bit), Byte, Word (UInt16), Int (Int16), DWord (UInt32), DInt (Int32)
+        and Real (Float32). Not every PLC type offers every data type. For a Bool in a word or
+        byte area, also enter the <strong>bit</strong> number.</p>
+        <p>For 32-bit values on Modbus, MELSEC and Omron, <span class="ui">Swap word order</span>
+        reverses the order of the two 16-bit words. Turn it on if a value looks wildly wrong.</p>
+        <h3>Examples by PLC type</h3>
+        <div class="table-scroll">
+        <table>
+          <tr><th>PLC type</th><th>Areas</th><th>Examples</th></tr>
+          <tr><td>Siemens S7</td><td>Data blocks (DB), memory (M), inputs (I), outputs (Q)</td><td><code>DB1.DBX0.0</code> bit, <code>DB5.DBW10</code> word, <code>MD4</code> real, <code>Q0.1</code> output. The offset is the byte address.</td></tr>
+          <tr><td>Modbus TCP</td><td>Coils (0x), discrete inputs (1x), input registers (3x), holding registers (4x)</td><td>Zero-based: holding register 40001 is address 0. <code>HR 3.15</code> is bit 15 of holding register 3.</td></tr>
+          <tr><td>Allen-Bradley</td><td>Tag names</td><td><code>Tank_Level</code>, <code>Motor.Running</code>, <code>Program:Main.Count</code>, <code>Values[3]</code>, <code>Status.5</code> (bit 5). Controller-scoped tags work directly; program tags need <code>Program:Name.</code> in front.</td></tr>
+          <tr><td>Mitsubishi MELSEC</td><td>D, W, R registers; M, L, B, X, Y relays</td><td><code>D100</code>, <code>M0</code>, <code>X1F</code>. X, Y, B and W addresses are hexadecimal.</td></tr>
+          <tr><td>Omron</td><td>D, CIO, W, H, A</td><td><code>D100</code>, <code>CIO0.00</code>. 32-bit values use Omron's normal word order (low word first).</td></tr>
+          <tr><td>OPC UA</td><td>Node ids</td><td><code>ns=2;s=Line1.Speed</code> or <code>ns=3;i=1001</code></td></tr>
+        </table>
+        </div>
+        <p>Read-only areas (such as inputs) aren't offered for buttons, and value fields in a
+        read-only area can't be written.</p>
+      </section>
+
+      <section id="editing">
+        <h2>4. Building screens</h2>
+        <p>Open the menu (<span class="ui">⋮</span>) and tap <span class="ui">Edit layout</span>.
+        A grid appears and the tool bar changes.</p>
+        <ul>
+          <li><strong>Add an item:</strong> tap <span class="ui">Add item</span> (+) and choose the type. It appears on the screen with sensible defaults.</li>
+          <li><strong>Select and move:</strong> tap an item to select it, then drag it into place.</li>
+          <li><strong>Change an item:</strong> double-tap it, or select it and tap <span class="ui">Settings</span>. Labels, colours, sizes and the PLC address are all set here. Tap <span class="ui">Done</span> to close.</li>
+          <li><strong>Duplicate or delete:</strong> select the item and use <span class="ui">Duplicate</span> or <span class="ui">Delete</span>. A duplicate keeps all the settings, which saves time when you need several similar items.</li>
+          <li><strong>Snapping:</strong> with <span class="ui">Snap items to grid</span> on (in Settings), items snap to the grid and line up with the edges and centres of nearby items while you drag.</li>
+          <li><strong>Finish:</strong> tap <span class="ui">Done</span> in the top bar. Changes are saved automatically as you go.</li>
+        </ul>
+        <h3>Screens</h3>
+        <p>A project can have several screens, shown as tabs along the top.</p>
+        <ul>
+          <li>Tap <span class="ui">Add screen</span> (+) to add one.</li>
+          <li>Tap <span class="ui">Screen options</span> to rename the screen, move it left or right, set or remove a background picture, or delete it.</li>
+          <li>Use <a href="#nav">navigation buttons</a> to move between screens while running.</li>
+        </ul>
+        <h3>Background pictures</h3>
+        <p>A machine photo, P&amp;ID or floor plan can sit behind a whole screen. In
+        <span class="ui">Screen options</span>, choose <span class="ui">Background picture…</span>
+        and pick an image from your phone. You can then place values and indicators right on
+        top of it.</p>
+        <div class="shot">
+          <figure><img src="images/layout-editor.jpg" alt="The layout editor with an item selected and alignment guides" loading="lazy" width="540" height="960"><figcaption>Editing a layout.</figcaption></figure>
+          <figure><img src="images/add-items.jpg" alt="The Add item menu" loading="lazy" width="540" height="960"><figcaption>The item types.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="items">
+        <h2>5. Items</h2>
+
+        <h3>Button</h3>
+        <p>Writes to the PLC when pressed. Choose the <strong>action</strong>:</p>
+        <ul>
+          <li><strong>Momentary:</strong> on while held, off when released. Good for jog or start/stop pushbuttons.</li>
+          <li><strong>Toggle:</strong> each press flips the bit.</li>
+          <li><strong>Set (to 1)</strong> or <strong>Reset (to 0)</strong>.</li>
+          <li><strong>Write value:</strong> writes a fixed number. Used with numeric addresses, for example to select a recipe.</li>
+        </ul>
+        <p>Set the label, button colour, text colour and size. <span class="ui">Colour while bit is
+        on</span> changes the button's colour while its bit is set.</p>
+        <p><strong>Indicator lamp:</strong> turn on <span class="ui">Show a lamp on the
+        button</span> to show a lamp on the button itself. It can follow the button's own
+        address, or turn off <span class="ui">Follow the button's own address</span> to follow a
+        separate feedback signal, for example a "Start" button whose lamp lights when the
+        motor's running contact is made.</p>
+
+        <h3>Indicator</h3>
+        <p>A round or square lamp that shows a bit or value. Choose when it's lit (for a Bool:
+        bit is 1 or 0; for a number: a comparison such as <em>value &gt; 50</em>), and its on and
+        off colours.</p>
+
+        <h3>Value field</h3>
+        <p>Shows a number with a label, unit and number of decimal places. Turn on
+        <span class="ui">Allow writing</span> to let operators tap the field and type a new value,
+        for example a setpoint. The app checks the value fits the data type before writing it.</p>
+
+        <h3>Status text</h3>
+        <p>Shows one of two texts depending on a condition, such as "Running" in green or
+        "Stopped" in red.</p>
+
+        <h3>Bar graph</h3>
+        <p>A vertical or horizontal bar that fills between a minimum and maximum, for example a
+        tank level. Set the length, thickness, colour and whether to show the value.</p>
+
+        <h3>Dial</h3>
+        <p>A round gauge with a needle or arrow pointer, scale minimum and maximum, size, colour
+        and an optional value read-out.</p>
+
+        <h3>Trend</h3>
+        <p>A chart of one or more values over time. See <a href="#trends">section 7</a>.</p>
+
+        <h3 id="nav">Navigation button</h3>
+        <p>Moves to another screen: the next screen, the previous screen, or a named screen.
+        It doesn't use the PLC.</p>
+
+        <h3>Picture</h3>
+        <p>An image from your phone placed on the screen, such as a pump symbol or a company
+        logo. Set its width, and use <span class="ui">Lock position</span> to stop it moving
+        while you arrange other items on top of it. <span class="ui">Replace picture…</span>
+        swaps the image without moving it.</p>
+      </section>
+
+      <section id="running">
+        <h2>6. Running your screens</h2>
+        <p>Tap <span class="ui">Connect</span>. The status under the title changes to
+        <span class="ui">Connecting…</span> and then <span class="ui">Online</span>, and values
+        update at the update rate set in Settings. Tap <span class="ui">Disconnect</span> to stop.</p>
+        <ul>
+          <li>If a PLC can't be reached, the status says so (for example "1 of 2 not reachable") and the app keeps retrying every few seconds.</li>
+          <li>An item whose address is wrong shows <strong>ERR</strong> with the reason, such as "Illegal data address", while the rest of the screen keeps working.</li>
+          <li>While disconnected, values show as <strong>– – –</strong>.</li>
+          <li>With more than one screen, tap the screen tabs at the top, or use navigation buttons, to change screens.</li>
+          <li>The screen stays on while connected, unless you turn that off in Settings.</li>
+        </ul>
+      </section>
+
+      <section id="trends">
+        <h2>7. Trends</h2>
+        <p>A trend records values while the app is connected and draws them as lines (pens).</p>
+        <h3>Setting up a trend</h3>
+        <ul>
+          <li>Add up to 8 pens (2 in the free version), each with its own address, name and colour.</li>
+          <li>Choose the time window: 1, 5, 15 or 30 minutes, or 1, 8 or 24 hours.</li>
+          <li>Set a title, axis titles, and either <span class="ui">Auto-scale Y axis</span> or a fixed minimum and maximum.</li>
+          <li>Turn the legend on or off, and set the trend's width and height.</li>
+        </ul>
+        <h3>Using a trend</h3>
+        <p>Tap a trend on a running screen to open it full screen.</p>
+        <ul>
+          <li><strong>Pinch</strong> to zoom in time, and <strong>drag</strong> to scroll back through the history. The trend pauses while you look back.</li>
+          <li><strong>Double-tap</strong> or tap <span class="ui">Live</span> to return to live values.</li>
+          <li><span class="ui">Save history as CSV…</span> (Pro) saves the recorded values as a file you can open in Excel.</li>
+          <li><span class="ui">Clear history</span> deletes the recorded values for this trend's pens.</li>
+        </ul>
+        <p>History is kept on the phone between sessions: the last 1,000 samples per pen in the
+        free version, or 50,000 with Pro.</p>
+        <div class="shot">
+          <figure><img src="images/trends.jpg" alt="Two trends with several pens" loading="lazy" width="540" height="960"><figcaption>Trends with several pens.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="alarms">
+        <h2>8. Alarms</h2>
+        <p>Alarms watch a PLC value and warn you when a condition is met. Tap the bell icon, then
+        <span class="ui">Add alarm</span>.</p>
+        <ul>
+          <li><strong>Name and message:</strong> what the alarm and its notification say.</li>
+          <li><strong>Trigger:</strong> the PLC address and the condition: bit is 1 or 0, or a comparison (=, ≠, &gt;, ≥, &lt;, ≤) with a value.</li>
+          <li><strong>When triggered:</strong> <span class="ui">Show notification</span>, <span class="ui">Vibrate</span>, and <span class="ui">Require acknowledgement</span>, which keeps the alarm listed after it clears until someone acknowledges it.</li>
+          <li><strong>Enabled:</strong> turn an alarm off without deleting it.</li>
+        </ul>
+        <p>The alarms page shows each alarm's state: <em>Normal</em>, <em>ACTIVE since</em> a
+        time, or <em>Cleared – needs acknowledging</em>. Tap <span class="ui">Ack</span> on one
+        alarm or <span class="ui">Acknowledge all</span>. The bell icon shows when alarms need
+        attention.</p>
+        <div class="note">Alarms are only checked while the app is connected. To get alarms
+        while you're using other apps or the phone is locked, turn on
+        <a href="#background">background monitoring</a>. On Android 13 and later, allow
+        notifications when the app asks.</div>
+        <div class="shot">
+          <figure><img src="images/alarms.jpg" alt="The alarms page with an active alarm" loading="lazy" width="540" height="960"><figcaption>The alarms page.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="background">
+        <h2>9. Background monitoring</h2>
+        <p>Turn on <span class="ui">Keep monitoring in the background</span> in Settings. While
+        connected, the app then stays connected when you leave it, keeps recording trends, and
+        sends alarm notifications. A persistent notification shows that it's connected, and
+        tapping <span class="ui">Disconnect</span> in the app stops it.</p>
+        <p>This uses more battery and data. Some phones stop background apps to save power; if
+        monitoring stops, set Personal HMI's battery setting to <em>Unrestricted</em> in your
+        phone's app settings.</p>
+      </section>
+
+      <section id="export">
+        <h2>10. Export and import (Pro)</h2>
+        <p>Open the menu and choose <span class="ui">Export project…</span> to save your whole
+        project (screens, items, connections, alarms and pictures) as one file. Keep it as a
+        backup, move it to another phone, or send it to a colleague.</p>
+        <p><span class="ui">Import project…</span> loads a project file. The app shows what the
+        file contains and asks before it replaces your current project.</p>
+        <div class="note">Passwords (such as OPC UA passwords) are never included in an export.
+        Enter them again after importing.</div>
+      </section>
+
+      <section id="settings">
+        <h2>11. Settings</h2>
+        <ul>
+          <li><strong>Update rate:</strong> how often values are read, from 100 ms to 10 s. Faster rates put more load on the PLC and network.</li>
+          <li><strong>Keep monitoring in the background:</strong> see <a href="#background">section 9</a>.</li>
+          <li><strong>Keep screen on while connected.</strong></li>
+          <li><strong>Snap items to grid:</strong> snapping and alignment guides while editing.</li>
+          <li><strong>Screen background:</strong> the colour behind your items. <em>A</em> follows the phone's light or dark theme.</li>
+          <li><strong>Personal HMI Pro:</strong> upgrade or restore a purchase.</li>
+          <li><strong>About:</strong> version, what's new, privacy policy, support email and licences.</li>
+        </ul>
+        <p>The app follows your phone's light or dark mode.</p>
+        <div class="shot">
+          <figure><img src="images/dark-mode.jpg" alt="A screen in dark mode" loading="lazy" width="540" height="960"><figcaption>Dark mode.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="pro">
+        <h2>12. Free and Pro</h2>
+        <p>The free version is fully working, with limits on size. A one-time Pro purchase in
+        the app removes the limits. There's no subscription.</p>
+        <div class="table-scroll">
+        <table>
+          <tr><th></th><th>Free</th><th>Pro</th></tr>
+          <tr><td>Screens</td><td>1</td><td>Unlimited</td></tr>
+          <tr><td>Items</td><td>5 of each type</td><td>Unlimited</td></tr>
+          <tr><td>PLC connections</td><td>2</td><td>Unlimited</td></tr>
+          <tr><td>Alarms</td><td>2</td><td>Unlimited</td></tr>
+          <tr><td>Pens per trend</td><td>2</td><td>8</td></tr>
+          <tr><td>Trend history per pen</td><td>1,000 samples</td><td>50,000 samples</td></tr>
+          <tr><td>Save trends as CSV</td><td>–</td><td>Yes</td></tr>
+          <tr><td>Export and import projects</td><td>–</td><td>Yes</td></tr>
+        </table>
+        </div>
+        <p>To upgrade, go to <span class="ui">Settings › Personal HMI Pro</span>, or tap
+        <span class="ui">Upgrade</span> when you reach a limit. Pro is linked to your Google
+        account: on a new phone, tap <span class="ui">Restore purchase</span>.</p>
+      </section>
+
+      <section id="troubleshooting">
+        <h2>13. Troubleshooting</h2>
+        <h3>The connection fails</h3>
+        <ul>
+          <li>Check the phone is on the same network as the PLC (not mobile data), or connected through a VPN.</li>
+          <li>Check the IP address and port, and that nothing (such as a firewall or a managed switch) blocks the port.</li>
+          <li>Some PLCs allow only a few connections at once. Close other programs that are connected to it.</li>
+        </ul>
+        <h3>Siemens S7-1200 / 1500</h3>
+        <ul>
+          <li>"Access denied" or no data: allow PUT/GET access in the CPU protection settings and download the hardware configuration.</li>
+          <li>A DB can't be read: turn off Optimized block access on that DB, then download it.</li>
+        </ul>
+        <h3>Values look wrong</h3>
+        <ul>
+          <li>Modbus off by one: addresses are zero-based, so 40001 is address 0.</li>
+          <li>A 32-bit value is huge or tiny: try <span class="ui">Swap word order</span>, or check the data type (Int vs Word, DInt vs Real).</li>
+          <li>Bits: check the bit number, and whether your PLC numbers bits within a byte (S7) or within a word (others).</li>
+        </ul>
+        <h3>Writes do nothing</h3>
+        <ul>
+          <li>MELSEC: tick Enable online change on the MC port.</li>
+          <li>The PLC program may be overwriting the value every scan. Write to a bit the program reads rather than one it controls.</li>
+        </ul>
+        <h3>No alarm notifications</h3>
+        <ul>
+          <li>Allow notifications for Personal HMI in your phone's settings.</li>
+          <li>Turn on background monitoring and set the app's battery use to Unrestricted.</li>
+        </ul>
+      </section>
+
+      <section id="safety">
+        <h2>14. Safety and support</h2>
+        <div class="warn"><strong>Safety warning.</strong> This app reads and writes live PLC
+        data. Writing values can start, stop or change machinery. Only connect to equipment you
+        are authorised to operate. Never rely on this app for safety functions or emergency
+        stops; those must be handled by properly designed safety systems.</div>
+        <p>For help, questions or ideas, email
+        <a href="mailto:controlsolv@gmail.com">controlsolv@gmail.com</a>. Please include your
+        phone model, Android version and PLC type.</p>
+        <p>Personal HMI has no account, ads or tracking. See the <a href="privacy.html">privacy
+        policy</a>.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap wide">© 2026 Controlsolv Ltd</div>
+</footer>
+</body>
+</html>
