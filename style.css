@@ -80,6 +80,7 @@ footer { border-top: 1px solid var(--border); padding: 20px 0 32px; color: var(-
 .shot figure { margin: 0; width: 220px; max-width: 100%; }
 .shot img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); display: block; }
 .shot.wide figure { width: 100%; max-width: 760px; }
+.shot figure.medium { width: 340px; }
 .shot figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .note { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
 .warn { background: #fff4e0; color: #4a3300; border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
@@ -90,7 +91,7 @@ code { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; back
 .manual > * { min-width: 0; }
 .bar { flex-wrap: wrap; row-gap: 6px; }
 nav a:first-child { margin-left: 0; }
-@media (max-width: 480px) { nav a { margin-left: 14px; } .shot figure { width: calc(50% - 8px); } .shot.wide figure { width: 100%; } }
+@media (max-width: 480px) { nav a { margin-left: 14px; } .shot figure { width: calc(50% - 8px); } .shot.wide figure, .shot figure.medium { width: 100%; } }
 .logo { flex-shrink: 0; }
 @media (max-width: 400px) { .brand { font-size: 15px; gap: 8px; } nav a { margin-left: 12px; font-size: 14px; } nav a:first-child { margin-left: 0; } }
 pre { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 14px; }
