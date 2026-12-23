@@ -16,12 +16,12 @@
 </header>
 <main class="wrap">
   <h1>Privacy policy</h1>
-  <p class="muted">Personal HMI for Android · Effective 16 December 2026</p>
+  <p class="muted">Personal HMI for Android · Effective 23 December 2026</p>
 
   <div class="card summary">
     <strong>In short:</strong> Personal HMI does not collect, sell or share your personal data.
     Everything you set up in the app stays on your device. The app only connects to the PLCs
-    you configure and, for purchases, to Google Play.
+    and MQTT brokers you configure and, for purchases, to Google Play.
   </div>
 
   <h2>Who we are</h2>
@@ -35,13 +35,17 @@
   <h2>Information stored on your device</h2>
   <p>To work, the app stores the following on your device only:</p>
   <ul>
-    <li>Your project: screens, items, alarms, and PLC connection settings such as IP
-    addresses, ports, tag addresses and names.</li>
-    <li>OPC UA user names and passwords, if you enter them.</li>
+    <li>Your project: screens, items, alarms, and connection settings such as IP
+    addresses, ports, tag addresses, MQTT topics and names.</li>
+    <li>OPC UA and MQTT user names and passwords, if you enter them.</li>
     <li>Pictures you import into a project. These are copies made from images you choose
     with the Android photo picker; the app cannot see your other photos.</li>
-    <li>Trend history, which is kept in memory while the app is connected and is lost when
+    <li>Trend history, which is kept in memory while the app is running and is lost when
     the app closes unless you save it.</li>
+    <li>Alarm history: when each alarm came in, cleared and was acknowledged (the latest
+    2,000 entries).</li>
+    <li>What you chose to use the app for at the first start (industrial, home, maker or
+    exploring), which only changes the order of lists and the example screen.</li>
     <li>Your app settings and whether you have bought Pro.</li>
   </ul>
   <p>This information is deleted when you uninstall the app or clear its data. If you use
@@ -49,15 +53,24 @@
   which is handled by Google under its own terms.</p>
 
   <h2>Connections to your equipment</h2>
-  <p>The app connects only to the PLC and OPC UA addresses you enter, using industrial
-  protocols (Siemens S7, Modbus TCP, EtherNet/IP, Mitsubishi MC, Omron FINS and OPC UA).
-  Values are read from and written to your equipment over your own network. None of this
-  data is sent to us.</p>
+  <p>The app connects only to the PLC, OPC UA and MQTT addresses you enter, using industrial
+  and IoT protocols (Siemens S7, Modbus TCP, EtherNet/IP, Mitsubishi MC, Omron FINS, OPC UA
+  and MQTT). Values are read from and written to your equipment over your own network. None
+  of this data is sent to us.</p>
+  <p><strong>MQTT brokers.</strong> With an MQTT connection, the app sends and receives
+  messages through the broker you choose, such as Mosquitto on your Home Assistant, a
+  Raspberry Pi, or a cloud broker. The app reads the topics your screens use, and while
+  you use <em>Browse topics</em> it lists the topics on that broker. When you press a
+  button or change a value, the app publishes it to that broker. The broker is run by you
+  or by the provider you pick, not by us, and its operator can see these messages. Use a
+  broker you trust, and turn on TLS for brokers on the internet.</p>
+  <p>The built-in Demo connection is simulated inside the app and does not connect to
+  anything.</p>
 
   <h2>Files you export</h2>
   <p>When you export a project or save trend history as a CSV file, the file is saved where
-  you choose. You decide whether to share it. Exported projects do not include OPC UA
-  passwords.</p>
+  you choose. You decide whether to share it. Exported projects do not include OPC UA or
+  MQTT passwords.</p>
 
   <h2>Purchases</h2>
   <p>The optional Pro upgrade is sold through Google Play. Payment is handled entirely by
@@ -70,9 +83,9 @@
   <div class="table-scroll">
     <table>
       <tr><th>Permission</th><th>Why it is used</th></tr>
-      <tr><td>Internet and network state</td><td>To connect to your PLCs and to Google Play for purchases.</td></tr>
+      <tr><td>Internet and network state</td><td>To connect to your PLCs and MQTT brokers, and to Google Play for purchases.</td></tr>
       <tr><td>Notifications</td><td>To show alarm notifications and the notice displayed while monitoring in the background.</td></tr>
-      <tr><td>Foreground service (connected device)</td><td>To keep PLC connections open for alarm monitoring when you turn on "Keep monitoring in the background".</td></tr>
+      <tr><td>Foreground service (connected device)</td><td>To keep PLC and MQTT connections open for alarm monitoring when you turn on "Keep monitoring in the background".</td></tr>
       <tr><td>Wake lock</td><td>To keep checking alarms with the screen off while background monitoring is on.</td></tr>
       <tr><td>Vibrate</td><td>To vibrate for alarms you have set to vibrate.</td></tr>
       <tr><td>Billing</td><td>To buy and restore the Pro upgrade through Google Play.</td></tr>
@@ -81,12 +94,13 @@
   <p>The app does not request access to your location, contacts, camera, microphone or files.</p>
 
   <h2>Children</h2>
-  <p>Personal HMI is a tool for industrial and automation work and is not directed at
-  children.</p>
+  <p>Personal HMI is a tool for industrial, home automation and hobby electronics work and
+  is not directed at children.</p>
 
   <h2>Security</h2>
   <p>Your data stays in the app's private storage, which other apps cannot read. Industrial
-  protocols such as Modbus and S7 are not encrypted, so use the app on networks you trust.</p>
+  protocols such as Modbus and S7 are not encrypted, and neither is MQTT unless you turn on
+  TLS, so use the app on networks you trust.</p>
 
   <h2>Changes to this policy</h2>
   <p>If this policy changes, the new version will be published on this page with a new

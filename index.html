@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Personal HMI</title>
-  <meta name="description" content="Personal HMI turns your Android phone or tablet into an operator panel for your PLCs.">
+  <meta name="description" content="Personal HMI turns your Android phone or tablet into an operator panel for your PLCs, Home Assistant and MQTT devices.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,24 +16,33 @@
 </header>
 <main class="wrap">
   <h1>Personal HMI</h1>
-  <p class="lead">Turn your Android phone or tablet into an operator panel for your PLCs.
-  Build your own screens by dragging buttons, indicators, gauges and trends into place.</p>
+  <p class="lead">Turn your Android phone or tablet into an operator panel for your PLCs,
+  your Home Assistant or your own MQTT projects. Build your own screens by dragging buttons,
+  switches, gauges and trends into place.</p>
 
   <div class="grid">
     <div class="card">
       <h3>Build screens your way</h3>
-      <p class="muted">Buttons, indicators, values, bar graphs, dials, trends, pictures and
-      navigation between screens, all placed by drag and drop with snapping guides.</p>
+      <p class="muted">Buttons, switches, sliders, indicators, values, bar graphs, dials,
+      trends, pictures and navigation between screens, placed by drag and drop, resized by
+      their corner, with undo.</p>
     </div>
     <div class="card">
-      <h3>Talk to your PLCs</h3>
+      <h3>Talk to your PLCs and devices</h3>
       <p class="muted">Siemens S7, Modbus TCP, Allen-Bradley Logix and Micro800, Mitsubishi
-      MC protocol, Omron FINS and OPC UA.</p>
+      MC protocol, Omron FINS, OPC UA and MQTT, plus a built-in demo to try it without
+      hardware.</p>
+    </div>
+    <div class="card">
+      <h3>Home Assistant</h3>
+      <p class="muted">Show your sensors and control your lights and heating over MQTT. The
+      free <a href="https://github.com/andynxn/personalhmi-ha">Personal HMI integration</a>
+      lets you pick what the app can see, with no YAML.</p>
     </div>
     <div class="card">
       <h3>Alarms and trends</h3>
-      <p class="muted">Alarm notifications, even in the background, and multi-pen trends you
-      can zoom into and save as CSV for Excel.</p>
+      <p class="muted">Alarm notifications, even in the background, an alarm history, and
+      multi-pen trends you can zoom into and save as CSV for Excel.</p>
     </div>
     <div class="card">
       <h3>Your data stays yours</h3>
@@ -43,13 +52,14 @@
   </div>
 
   <h2>Free and Pro</h2>
-  <p>The free version includes one screen with up to five of each item type, two PLC
-  connections and two alarms. A one-time Pro upgrade in the app unlocks unlimited screens,
-  items, connections and alarms, longer trend history, CSV export and project export and
-  import.</p>
+  <p>The free version includes one screen with up to five each of buttons, switches,
+  indicators, value fields and status texts, one each of bar graph, dial, slider, trend and
+  picture, two connections and two alarms. A one-time Pro upgrade in the app unlocks
+  unlimited screens, items, connections and alarms, longer trend history, alarm history, CSV
+  export and project export and import.</p>
 
   <h2>Support</h2>
-  <p>The <a href="manual.html">user manual</a> explains how to set up connections, build screens and use trends and alarms.</p>
+  <p>The <a href="manual.html">user manual</a> explains how to set up connections, build screens, use trends and alarms, and connect Home Assistant.</p>
   <p>For help or questions, email <a href="mailto:controlsolv@gmail.com">controlsolv@gmail.com</a>.</p>
   <p><a href="privacy.html">Privacy policy</a></p>
 </main>
