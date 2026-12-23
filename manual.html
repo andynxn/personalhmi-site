@@ -345,9 +345,10 @@
         <h3>Step 1: the broker in Home Assistant</h3>
         <p>Skip this if you already use MQTT in Home Assistant.</p>
         <ol class="steps">
-          <li>Go to <span class="ui">Settings › Add-ons › Add-on store</span>, open
-          <strong>Mosquitto broker</strong>, tap <span class="ui">Install</span>, then
-          <span class="ui">Start</span>, and turn on <span class="ui">Start on boot</span>.</li>
+          <li>Go to <span class="ui">Settings › Apps</span> (called <span class="ui">Add-ons</span>
+          in older versions), open the store, choose <strong>Mosquitto broker</strong> and tap
+          <span class="ui">Install</span>. Then tap <span class="ui">Start</span> and turn on
+          <span class="ui">Start on boot</span>.</li>
           <li>Go to <span class="ui">Settings › Devices &amp; services</span>. Home Assistant
           finds the broker by itself: tap <span class="ui">Configure</span> on the
           <strong>MQTT</strong> card and <span class="ui">Submit</span>.</li>
@@ -355,7 +356,10 @@
           user</span>, for example <code>personalhmi</code>, not an administrator. The broker
           accepts Home Assistant users.</li>
         </ol>
-        <!-- HA screenshots: images/ha/1-mosquitto.png, 2-mqtt-integration.png, 3-add-user.png -->
+        <div class="shot wide">
+          <figure><img src="images/ha/1-mosquitto.png" alt="The Mosquitto broker app in Home Assistant, running, with Start on boot turned on" loading="lazy" width="1279" height="610"><figcaption>The Mosquitto broker running, with <span class="ui">Start on boot</span> on.</figcaption></figure>
+        </div>
+        <!-- HA screenshots still to add: images/ha/2-mqtt-integration.png, 3-add-user.png -->
 
         <h3>Step 2: choose what the app can see</h3>
         <p>The free <strong>Personal HMI integration</strong> sends the sensors and devices you
@@ -364,7 +368,7 @@
           <li>Install it with <a href="https://hacs.xyz">HACS</a>: <span class="ui">HACS › ⋮ ›
           Custom repositories</span>, add <code>https://github.com/andynxn/personalhmi-ha</code>
           as an <strong>Integration</strong>, download <strong>Personal HMI</strong> and restart
-          Home Assistant. Without HACS, copy the <code>custom_components/personalhmi</code>
+          Home Assistant. Without HACS, use a file-sharing app such as <strong>Samba share</strong> to copy the <code>custom_components/personalhmi</code>
           folder from that page into Home Assistant's <code>config/custom_components</code>
           folder and restart.</li>
           <li>Go to <span class="ui">Settings › Devices &amp; services › Add integration</span>
