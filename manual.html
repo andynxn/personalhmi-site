@@ -35,8 +35,9 @@
         <li><a href="#export">10. Export and import</a></li>
         <li><a href="#settings">11. Settings</a></li>
         <li><a href="#pro">12. Free and Pro</a></li>
-        <li><a href="#troubleshooting">13. Troubleshooting</a></li>
-        <li><a href="#safety">14. Safety and support</a></li>
+        <li><a href="#home-assistant">13. Home Assistant and MQTT</a></li>
+        <li><a href="#troubleshooting">14. Troubleshooting</a></li>
+        <li><a href="#safety">15. Safety and support</a></li>
       </ol>
     </nav>
 
@@ -332,8 +333,124 @@
         account: on a new phone, tap <span class="ui">Restore purchase</span>.</p>
       </section>
 
+      <section id="home-assistant">
+        <h2>13. Home Assistant and MQTT</h2>
+        <p>Personal HMI can show your Home Assistant sensors and control your lights, switches
+        and heating. It talks to Home Assistant through <strong>MQTT</strong>: a small message
+        server (the <em>broker</em>) sits in the middle, Home Assistant sends each value to a
+        <em>topic</em> such as <code>personalhmi/sensor/battery/state</code>, and the app reads
+        and writes those topics. The same works with any MQTT device, such as a Raspberry Pi,
+        an ESP32 or Node-RED.</p>
+
+        <h3>Step 1: the broker in Home Assistant</h3>
+        <p>Skip this if you already use MQTT in Home Assistant.</p>
+        <ol class="steps">
+          <li>Go to <span class="ui">Settings › Add-ons › Add-on store</span>, open
+          <strong>Mosquitto broker</strong>, tap <span class="ui">Install</span>, then
+          <span class="ui">Start</span>, and turn on <span class="ui">Start on boot</span>.</li>
+          <li>Go to <span class="ui">Settings › Devices &amp; services</span>. Home Assistant
+          finds the broker by itself: tap <span class="ui">Configure</span> on the
+          <strong>MQTT</strong> card and <span class="ui">Submit</span>.</li>
+          <li>Make a login for the app: <span class="ui">Settings › People › Users › Add
+          user</span>, for example <code>personalhmi</code>, not an administrator. The broker
+          accepts Home Assistant users.</li>
+        </ol>
+        <!-- HA screenshots: images/ha/1-mosquitto.png, 2-mqtt-integration.png, 3-add-user.png -->
+
+        <h3>Step 2: choose what the app can see</h3>
+        <p>The free <strong>Personal HMI integration</strong> sends the sensors and devices you
+        pick to the app, with their names and units. No YAML is needed.</p>
+        <ol class="steps">
+          <li>Install it with <a href="https://hacs.xyz">HACS</a>: <span class="ui">HACS › ⋮ ›
+          Custom repositories</span>, add <code>https://github.com/andynxn/personalhmi-ha</code>
+          as an <strong>Integration</strong>, download <strong>Personal HMI</strong> and restart
+          Home Assistant. Without HACS, copy the <code>custom_components/personalhmi</code>
+          folder from that page into Home Assistant's <code>config/custom_components</code>
+          folder and restart.</li>
+          <li>Go to <span class="ui">Settings › Devices &amp; services › Add integration</span>
+          and choose <strong>Personal HMI</strong>.</li>
+          <li>Under <span class="ui">Show in the app</span>, pick the sensors you want to see,
+          such as your battery level, solar power or room temperatures.</li>
+          <li>Under <span class="ui">The app may control</span>, pick what the app is allowed
+          to switch or set, such as lights, switches or a thermostat. Nothing else can be
+          controlled from the app.</li>
+        </ol>
+        <p>To change the list later, open the integration and tap
+        <span class="ui">Configure</span>. Values are sent straight away and again every time
+        they change.</p>
+        <!-- HA screenshots: images/ha/4-add-integration.png, 5-pick-entities.png -->
+
+        <h3>Step 3: connect the app</h3>
+        <ol class="steps">
+          <li>In the app, open <span class="ui">⋮ › Connections</span>, tap
+          <span class="ui">New Connection</span> and choose <strong>MQTT broker</strong>.</li>
+          <li>Enter Home Assistant's address (for example <code>192.168.1.20</code>), port
+          <code>1883</code>, and the user name and password from step 1.</li>
+          <li>Tap <span class="ui">Test connection</span>, then <span class="ui">Save</span>.</li>
+        </ol>
+
+        <h3>Step 4: add your sensors to a screen</h3>
+        <ol class="steps">
+          <li>Tap <span class="ui">Edit layout</span>, then <span class="ui">+</span>, and choose
+          an item, for example a <strong>Bar graph</strong> for a battery.</li>
+          <li>Under <span class="ui">Address</span>, tap <span class="ui">Browse topics…</span>.
+          The app lists everything on the broker with its current value. Type in
+          <span class="ui">Search</span> to find one, for example "battery", and tap it.</li>
+          <li>The app fills in the topic, the name, the unit and the range for you. Change
+          anything you like, then tap <span class="ui">Done</span>.</li>
+        </ol>
+        <p>For a switch, slider or button, pick something from <span class="ui">The app may
+        control</span> list: the app also fills in the topic it sends commands to.</p>
+        <div class="shot">
+          <figure><img src="images/ha-browse.jpg" alt="Browse topics listing Home Assistant sensors with their values" loading="lazy" width="540" height="1200"><figcaption>Browse topics, searching for "battery".</figcaption></figure>
+          <figure><img src="images/ha-screen.jpg" alt="A home energy screen with battery, solar, house load and grid values" loading="lazy" width="540" height="600"><figcaption>A home energy screen built from Home Assistant sensors.</figcaption></figure>
+        </div>
+
+        <h3>Checking messages in Home Assistant</h3>
+        <p>On the MQTT card, tap <span class="ui">Configure</span>. Under
+        <span class="ui">Listen to a topic</span>, enter <code>personalhmi/#</code> and tap
+        <span class="ui">Start listening</span>: you see every value the integration sends,
+        and every command from the app. <span class="ui">Publish a packet</span> sends a test
+        value to a topic, which the app shows straight away.</p>
+        <!-- HA screenshot: images/ha/6-listen.png -->
+
+        <h3>Without the integration</h3>
+        <p>If you can't install custom integrations, Home Assistant's built-in
+        <code>mqtt_statestream</code> sends entities to MQTT. Add this to
+        <code>configuration.yaml</code> and restart:</p>
+<pre><code>mqtt_statestream:
+  base_topic: homeassistant/statestream
+  include:
+    entities:
+      - sensor.battery_level</code></pre>
+        <p>The value appears under <code>homeassistant/statestream/sensor/battery_level/state</code>.
+        It only sends a value when it <strong>changes</strong>, so a slow sensor shows
+        "– – –" until then. To control Home Assistant this way, you need MQTT entities or
+        automations in Home Assistant that listen to the app's topics.</p>
+
+        <h3>Other MQTT devices</h3>
+        <p>Any device that publishes to your broker shows up in <span class="ui">Browse
+        topics</span>. The app understands numbers, <code>on</code>/<code>off</code>,
+        <code>true</code>/<code>false</code> and <code>1</code>/<code>0</code>. For a JSON
+        message, it lists each field separately and fills in the <span class="ui">JSON
+        path</span> when you pick one. For switches and buttons, <span class="ui">Write to
+        topic</span> sets where the app sends its value, if that's not the topic it reads.</p>
+
+        <h3>If it doesn't work</h3>
+        <ul>
+          <li><strong>Login rejected:</strong> check the user name and password. Android's
+          password autofill can put an old login back into the form.</li>
+          <li><strong>Connected, but nothing arrives:</strong> Home Assistant and the app must
+          use the same broker. Check the topic, as topics are case-sensitive.</li>
+          <li><strong>"– – –":</strong> no message on that topic yet. Use
+          <span class="ui">Browse topics</span> to see what is there.</li>
+          <li><strong>Away from home:</strong> use a VPN to your home network, or a broker with
+          TLS on port 8883. Never open port 1883 to the internet.</li>
+        </ul>
+      </section>
+
       <section id="troubleshooting">
-        <h2>13. Troubleshooting</h2>
+        <h2>14. Troubleshooting</h2>
         <h3>The connection fails</h3>
         <ul>
           <li>Check the phone is on the same network as the PLC (not mobile data), or connected through a VPN.</li>
@@ -364,7 +481,7 @@
       </section>
 
       <section id="safety">
-        <h2>14. Safety and support</h2>
+        <h2>15. Safety and support</h2>
         <div class="warn"><strong>Safety warning.</strong> This app reads and writes live PLC
         data. Writing values can start, stop or change machinery. Only connect to equipment you
         are authorised to operate. Never rely on this app for safety functions or emergency
