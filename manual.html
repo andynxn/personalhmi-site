@@ -372,12 +372,13 @@
         <p>The free <strong>Personal HMI integration</strong> sends the sensors and devices you
         pick to the app, with their names and units. No YAML is needed.</p>
         <ol class="steps">
-          <li>Install it with <a href="https://hacs.xyz">HACS</a>: <span class="ui">HACS › ⋮ ›
-          Custom repositories</span>, add <code>https://github.com/andynxn/personalhmi-ha</code>
-          as an <strong>Integration</strong>, download <strong>Personal HMI</strong> and restart
-          Home Assistant. Without HACS, use a file-sharing app such as <strong>Samba share</strong> to copy the <code>custom_components/personalhmi</code>
-          folder from that page into Home Assistant's <code>config/custom_components</code>
-          folder and restart.</li>
+          <li>Install it. In newer versions of Home Assistant, open the
+          <strong>Marketplace</strong>, choose <span class="ui">Add from a GitHub link</span>,
+          paste <code>https://github.com/andynxn/personalhmi-ha</code> and tap
+          <span class="ui">Add</span>. In older versions, use <a href="https://hacs.xyz">HACS</a>:
+          <span class="ui">HACS › ⋮ › Custom repositories</span>, add the same link as an
+          <strong>Integration</strong>, download <strong>Personal HMI</strong> and restart Home
+          Assistant.</li>
           <li>Go to <span class="ui">Settings › Devices &amp; services › Add integration</span>
           and choose <strong>Personal HMI</strong>.</li>
           <li>Under <span class="ui">Show in the app</span>, pick the sensors you want to see,
@@ -386,10 +387,15 @@
           to switch or set, such as lights, switches or a thermostat. Nothing else can be
           controlled from the app.</li>
         </ol>
-        <p>To change the list later, open the integration and tap
-        <span class="ui">Configure</span>. Values are sent straight away and again every time
+        <p>To change the list later, open the integration and tap the cog
+        (<span class="ui">Configure</span>). Anything you take off the list disappears from the
+        app's <span class="ui">Browse topics</span> too. Values are sent straight away and again every time
         they change.</p>
-        <!-- HA screenshots: images/ha/4-add-integration.png, 5-pick-entities.png -->
+        <div class="shot wide">
+          <figure><img src="images/ha/4-github-link.png" alt="Home Assistant's Add from a GitHub link dialog" loading="lazy" width="612" height="328"><figcaption>Adding the integration from its GitHub link.</figcaption></figure>
+          <figure><img src="images/ha/5-integration.png" alt="The Personal HMI integration page in Home Assistant, version 0.1.1, with its settings button" loading="lazy" width="1137" height="352"><figcaption>The Personal HMI integration. Tap the cog to change what it shares.</figcaption></figure>
+        </div>
+        <!-- HA screenshot still to add: images/ha/7-pick-entities.png (the settings form) -->
 
         <h3>Step 3: connect the app</h3>
         <ol class="steps">
@@ -422,9 +428,12 @@
         versions, tap <span class="ui">Configure</span> on the MQTT card). Under
         <span class="ui">Listen to a topic</span>, enter <code>personalhmi/#</code> and tap
         <span class="ui">Start listening</span>: you see every value the integration sends,
-        and every command from the app. <span class="ui">Publish a packet</span> (shown in
+        and every command from the app. <code>personalhmi/catalog</code> lists the names and
+        units the app shows in <span class="ui">Browse topics</span>. <span class="ui">Publish a packet</span> (shown in
         step 1) sends a test value to a topic, which the app shows straight away.</p>
-        <!-- HA screenshot: images/ha/6-listen.png -->
+        <div class="shot wide">
+          <figure><img src="images/ha/6-listen.png" alt="Home Assistant listening to personalhmi/#, showing the status, the catalogue and a temperature value" loading="lazy" width="1636" height="650"><figcaption>Listening to <code>personalhmi/#</code>: the status, the catalogue of names and units, and a temperature.</figcaption></figure>
+        </div>
 
         <h3>Without the integration</h3>
         <p>If you can't install custom integrations, Home Assistant's built-in
