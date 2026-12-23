@@ -350,8 +350,10 @@
           <span class="ui">Install</span>. Then tap <span class="ui">Start</span> and turn on
           <span class="ui">Start on boot</span>.</li>
           <li>Go to <span class="ui">Settings › Devices &amp; services</span>. Home Assistant
-          finds the broker by itself: tap <span class="ui">Configure</span> on the
-          <strong>MQTT</strong> card and <span class="ui">Submit</span>.</li>
+          finds the broker by itself: tap <span class="ui">Add</span> (or
+          <span class="ui">Configure</span>) on <strong>MQTT</strong> and
+          <span class="ui">Submit</span>. Open <strong>MQTT</strong> to check it says
+          <strong>Online</strong>.</li>
           <li>Make a login for the app: <span class="ui">Settings › People › Users › Add
           user</span>, for example <code>mqtt-user</code>, with a strong password. Leave
           <span class="ui">Administrator</span> off and turn on <span class="ui">Local access
@@ -361,9 +363,10 @@
           <figure><img src="images/ha/1-mosquitto.png" alt="The Mosquitto broker app in Home Assistant, running, with Start on boot turned on" loading="lazy" width="1279" height="610"><figcaption>The Mosquitto broker running, with <span class="ui">Start on boot</span> on.</figcaption></figure>
         </div>
         <div class="shot">
+          <figure class="medium"><img src="images/ha/2-mqtt-integration.png" alt="Home Assistant's MQTT page showing Online, with a Publish a packet box" loading="lazy" width="621" height="767"><figcaption>The MQTT page: <strong>Online</strong> means Home Assistant is connected to the broker.</figcaption></figure>
           <figure class="medium"><img src="images/ha/3-add-user.png" alt="A Home Assistant user called mqtt-user, with local access only on and administrator off" loading="lazy" width="592" height="843"><figcaption>A login for the app: local access only, not an administrator.</figcaption></figure>
         </div>
-        <!-- HA screenshot still to add: images/ha/2-mqtt-integration.png (before the user picture) -->
+
 
         <h3>Step 2: choose what the app can see</h3>
         <p>The free <strong>Personal HMI integration</strong> sends the sensors and devices you
@@ -415,11 +418,12 @@
         </div>
 
         <h3>Checking messages in Home Assistant</h3>
-        <p>On the MQTT card, tap <span class="ui">Configure</span>. Under
+        <p>Open <span class="ui">Settings › Devices &amp; services › MQTT</span> (in older
+        versions, tap <span class="ui">Configure</span> on the MQTT card). Under
         <span class="ui">Listen to a topic</span>, enter <code>personalhmi/#</code> and tap
         <span class="ui">Start listening</span>: you see every value the integration sends,
-        and every command from the app. <span class="ui">Publish a packet</span> sends a test
-        value to a topic, which the app shows straight away.</p>
+        and every command from the app. <span class="ui">Publish a packet</span> (shown in
+        step 1) sends a test value to a topic, which the app shows straight away.</p>
         <!-- HA screenshot: images/ha/6-listen.png -->
 
         <h3>Without the integration</h3>
